@@ -173,6 +173,34 @@ function RootComponent() {
     posthog.capture("$pageview", { $current_url: window.location.href });
   }, [isAdmin, pathname, posthogToken]);
 
+  useEffect(() => {
+    if (isAdmin || document.getElementById("adsterra-popunder")) return;
+
+    const script = document.createElement("script");
+    script.id = "adsterra-popunder";
+    script.dataset.cfasync = "false";
+    script.src = "https://afders.org/1/8b4222421f4fdc092660d0b26cea54af";
+    document.head.appendChild(script);
+
+    return () => {
+      script.remove();
+    };
+  }, [isAdmin]);
+
+  useEffect(() => {
+    if (isAdmin || document.getElementById("adsterra-social-bar")) return;
+
+    const script = document.createElement("script");
+    script.id = "adsterra-social-bar";
+    script.dataset.cfasync = "false";
+    script.src = "https://bicea.org/14/b5c243900810fc88b549c849b80cc332";
+    document.body.appendChild(script);
+
+    return () => {
+      script.remove();
+    };
+  }, [isAdmin]);
+
   return (
     <PostHogProvider client={posthog}>
       <QueryClientProvider client={queryClient}>
